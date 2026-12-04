@@ -79,6 +79,13 @@ const SERVICIOS = [
   },
 ];
 
+const PRECIOS_ITEMS = [
+  {
+    label: "Comunicaciones móviles",
+    href: "/precios/moviles",
+  },
+];
+
 function ChevronDown() {
   return (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -90,20 +97,50 @@ function ChevronDown() {
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [openServicios, setOpenServicios] =
+    useState(false);
+  const [openPrecios, setOpenPrecios] =
+    useState(false);
+  const serviciosRef =
+    useRef<HTMLDivElement>(null);
+
+  const preciosRef =
+    useRef<HTMLDivElement>(null);
   const [mobileOpen, setMobileOpen] =
     useState(false);
 
   // Cerrar el dropdown cuando se hace click afuera
   useEffect(() => {
     function handler(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (
+        serviciosRef.current &&
+        !serviciosRef.current.contains(
+          e.target as Node
+        )
+      ) {
+        setOpenServicios(false);
+      }
+
+      if (
+        preciosRef.current &&
+        !preciosRef.current.contains(
+          e.target as Node
+        )
+      ) {
+        setOpenPrecios(false);
+      }
     }
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const isServicioActive = SERVICIOS.some((s) => pathname.startsWith(s.href));
+  const isServicioActive =
+    SERVICIOS.some((s) =>
+      pathname.startsWith(s.href)
+    );
+
+  const isPreciosActive =
+    pathname.startsWith("/precios");
 
   return (
     <nav className="navbar" role="navigation" aria-label="Navegación principal">
@@ -139,31 +176,34 @@ export function Navbar() {
           <Link
             href="/"
             className={`nav-btn ${pathname === "/" ? "active" : ""}`}
-            onClick={() => setOpen(false)}
+            onClick={() => setOpenServicios(false)}
           >
             Inicio
           </Link>
 
           {/* Servicios dropdown */}
-          <div className="nav-item" ref={ref}>
+          <div
+            className="nav-item"
+            ref={serviciosRef}
+          >
             <button
-              className={`nav-btn ${open ? "open" : ""} ${isServicioActive ? "active" : ""}`}
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
+              className={`nav-btn ${openServicios ? "open" : ""} ${isServicioActive ? "active" : ""}`}
+              onClick={() => setOpenServicios((v) => !v)}
+              aria-expanded={openServicios}
               aria-haspopup="true"
             >
               Servicios
               <ChevronDown />
             </button>
 
-            <div className={`dropdown ${open ? "open" : ""}`} role="menu">
+            <div className={`dropdown ${openServicios ? "open" : ""}`} role="menu">
               <div className="dropdown-header">Sector TIC · Argentina</div>
               {SERVICIOS.map((s) => (
                 <Link key={s.href}
                   href={s.href}
                   className="dropdown-item"
                   role="menuitem"
-                  onClick={() => setOpen(false)}>
+                  onClick={() => setOpenServicios(false)}>
                   <div className="dropdown-item-icon">{s.icon}</div>
                   <div>
                     <div className="dropdown-item-label">{s.label}</div>
@@ -172,6 +212,64 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
+          </div>
+
+          {/* Precios dropdown */}
+          <div
+            className="nav-item"
+            ref={preciosRef}
+          >
+
+            <button
+              className={`nav-btn ${openPrecios ? "open" : ""
+                } ${isPreciosActive
+                  ? "active"
+                  : ""
+                }`}
+              onClick={() =>
+                setOpenPrecios((v) => !v)
+              }
+            >
+              Precios
+              <ChevronDown />
+            </button>
+
+            <div
+              className={`dropdown ${openPrecios
+                ? "open"
+                : ""
+                }`}
+            >
+
+              <div className="dropdown-header">
+                Comparativa comercial
+              </div>
+
+              {PRECIOS_ITEMS.map((item) => (
+
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="dropdown-item"
+                  onClick={() =>
+                    setOpenPrecios(false)
+                  }
+                >
+
+                  <div>
+
+                    <div className="dropdown-item-label">
+                      {item.label}
+                    </div>
+
+                  </div>
+
+                </Link>
+
+              ))}
+
+            </div>
+
           </div>
 
           {/* Acerca de */}
@@ -183,8 +281,6 @@ export function Navbar() {
             Acerca de
           </Link>
         </div>
-
-
 
       </div>
 
@@ -211,6 +307,23 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
             >
               {s.label}
+            </Link>
+          ))}
+
+          <div className="mobile-nav-section">
+            Precios
+          </div>
+
+          {PRECIOS_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="mobile-nav-item"
+              onClick={() =>
+                setMobileOpen(false)
+              }
+            >
+              {item.label}
             </Link>
           ))}
 
