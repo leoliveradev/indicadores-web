@@ -290,6 +290,21 @@
   font-weight: 600;
 }
 
+.badge-info {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border-radius: 9999px;
+
+  background: #dbeafe;
+  color: #1d4ed8;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
 /* ------------------------------------ */
 /* Comparison Card */
 /* ------------------------------------ */
