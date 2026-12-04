@@ -63,68 +63,69 @@ export function MovilesPlanes({
         </h2>
 
         <div className="filters-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="filter-label">
+                Prestador
+              </label>
 
-          <div>
-            <label className="filter-label">
-              Prestador
-            </label>
-
-            <select
-              className="filter-select"
-              value={prestador}
-              onChange={(e) =>
-                setPrestador(
-                  e.target.value
-                )
-              }
-            >
-              <option value="Todos">
-                Todos
-              </option>
-
-              {prestadores.map((p) => (
-                <option
-                  key={p}
-                  value={p}
-                >
-                  {p}
+              <select
+                className="filter-select"
+                value={prestador}
+                onChange={(e) =>
+                  setPrestador(
+                    e.target.value
+                  )
+                }
+              >
+                <option value="Todos">
+                  Todos
                 </option>
-              ))}
-            </select>
-          </div>
 
-          <div>
-            <label className="filter-label">
-              Modalidad
-            </label>
+                {prestadores.map((p) => (
+                  <option
+                    key={p}
+                    value={p}
+                  >
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <select
-              className="filter-select"
-              value={modalidad}
-              onChange={(e) =>
-                setModalidad(
-                  e.target.value
-                )
-              }
-            >
-              <option value="Todas">
-                Todas
-              </option>
+            <div>
+              <label className="filter-label">
+                Modalidad
+              </label>
 
-              {modalidades.map((m) => (
-                <option
-                  key={m}
-                  value={m}
-                >
-                  {m}
+              <select
+                className="filter-select"
+                value={modalidad}
+                onChange={(e) =>
+                  setModalidad(
+                    e.target.value
+                  )
+                }
+              >
+                <option value="Todas">
+                  Todas
                 </option>
-              ))}
-            </select>
-          </div>
 
+                {modalidades.map((m) => (
+                  <option
+                    key={m}
+                    value={m}
+                  >
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+          </div>
         </div>
 
-        <div className="table-wrap">
+        <div className="table-wrap overflow-x-auto">
 
           <table className="data-table">
 

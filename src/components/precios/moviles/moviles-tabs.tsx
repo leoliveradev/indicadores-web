@@ -34,23 +34,23 @@ const TABS: {
   key: TabKey;
   label: string;
 }[] = [
-  {
-    key: "resumen",
-    label: "Resumen",
-  },
-  {
-    key: "planes",
-    label: "Planes",
-  },
-  {
-    key: "comparador",
-    label: "Comparador",
-  },
-  {
-    key: "prestadores",
-    label: "Prestadores",
-  },
-];
+    {
+      key: "resumen",
+      label: "Resumen",
+    },
+    {
+      key: "comparador",
+      label: "Comparador",
+    },
+    {
+      key: "prestadores",
+      label: "Prestadores",
+    },
+    {
+      key: "planes",
+      label: "Planes",
+    },
+  ];
 
 type Props = {
   resumen: PrecioMovilResumenRow[];
@@ -75,11 +75,10 @@ export function MovilesTabs({
           {TABS.map((tab) => (
             <button
               key={tab.key}
-              className={`tab-btn ${
-                active === tab.key
+              className={`tab-btn ${active === tab.key
                   ? "active"
                   : ""
-              }`}
+                }`}
               onClick={() =>
                 setActive(tab.key)
               }
