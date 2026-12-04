@@ -109,7 +109,6 @@ export function MovilesTabs({
 
         {active === "prestadores" && (
           <MovilesPrestadores
-            planes={planes}
             resumen={resumen}
           />
         )}
