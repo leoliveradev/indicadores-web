@@ -84,6 +84,10 @@ const PRECIOS_ITEMS = [
     label: "Comunicaciones móviles",
     href: "/precios/moviles",
   },
+  {
+    label: "Internet fija",
+    href: "/precios/internet",
+  },
 ];
 
 function ChevronDown() {
