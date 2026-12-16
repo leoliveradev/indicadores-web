@@ -13,7 +13,6 @@ import {
 import { dispCurrency }
   from "@/lib/format";
 import { getSegmentoDatos } from "@/lib/precios/comparador";
-import { KPISection } from "@/components/home/kpi-section";
 
 type Props = {
   planes: PrecioMovilPlanRow[];

@@ -1,8 +1,6 @@
-import { KPIItem } from "@/components/home/kpi-section";
 import type {
   PrecioMovilPlanRow,
 } from "./types";
-import { dispCurrency } from "../format";
 
 export type SegmentoDatos =
   | "4 GB"

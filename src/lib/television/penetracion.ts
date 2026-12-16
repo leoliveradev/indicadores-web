@@ -1,7 +1,7 @@
 import type { ApiResponse } from "@/lib/types";
 import type { KPIItem } from "@/components/home/kpi-section";
 
-import { IHogar, IInternet, ITV } from "@/components/ui/icons";
+import { IHogar } from "@/components/ui/icons";
 
 import { dispValue } from "@/lib/format";
 

@@ -88,6 +88,10 @@ const PRECIOS_ITEMS = [
     label: "Internet fija",
     href: "/precios/internet",
   },
+  {
+    label: "Televisión por suscripción",
+    href: "/precios/tv",
+  },
 ];
 
 function ChevronDown() {
