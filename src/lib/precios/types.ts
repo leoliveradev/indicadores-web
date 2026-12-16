@@ -1,3 +1,11 @@
+export type PrecioResumenRow = {
+  prestador: string;
+  cantidad_planes: number;
+  precio_promedio: number;
+  precio_minimo: number;
+  precio_maximo: number;
+};
+
 export type PrecioMovilRow = {
   prestador: string;
   modalidad: string;
@@ -111,3 +119,69 @@ export type PrecioInternetResumenRow = {
 
 export type PrecioInternetCategoriaRow =
   string;
+
+export type PrecioTvRow = {
+  import_id: number;
+  Id: number;
+  Fecha: string;
+
+  Prestador: string;
+
+  TipoId: number;
+  Tipo: string | null;
+
+  "Nombre del Plan": string;
+
+  "Abono Nominal": number;
+  "Abono Promocional": number;
+
+  Descuento: string;
+  "Meses de descuento": string;
+
+  "Cantidad de Señales": string;
+  "Cantidad de Señales HD": string;
+
+  "Precio Instalación": string;
+
+  "Precio Instalación adhiriendo a débito automático": string;
+
+  "Precio Suscripción": string;
+
+  created_at: string;
+};
+
+export type PrecioTvResumenRow = {
+  prestador: string;
+
+  cantidad_planes: number;
+
+  precio_promedio: number;
+  precio_minimo: number;
+  precio_maximo: number;
+};
+
+export type PrecioTvPlanRow = {
+  prestador: string;
+  plan: string;
+
+  tipo_id: number;
+  tipo: string | null;
+
+  categoria_comparacion: string;
+
+  precio_nominal: number;
+  precio_promocional: number;
+
+  descuento: string;
+  meses_promocion: string;
+
+  cantidad_seniales: string;
+  cantidad_seniales_hd: string;
+
+  precio_instalacion: string;
+  precio_suscripcion: string;
+
+  seniales_total: number | null;
+
+  beneficios_descripcion: string | null;
+};

@@ -12,6 +12,12 @@ import type {
   PrecioInternetResumenRow,
 } from "@/lib/precios/types";
 
+import type {
+  PrecioTvRow,
+  PrecioTvResumenRow,
+  PrecioTvPlanRow,
+} from "@/lib/precios/types";
+
 export function getMoviles() {
   return getPrecios<PrecioMovilResponse>(
     "/api/v1/precios/moviles"
@@ -59,5 +65,35 @@ export function getInternetComparador(
 
   return getPrecios<PrecioInternetPlanRow[]>(
     `/api/v1/precios/internet/comparador${query}`
+  );
+}
+
+export function getTv() {
+  return getPrecios<PrecioTvRow[]>(
+    "/api/v1/precios/tv"
+  );
+}
+
+export function getTvResumen() {
+  return getPrecios<PrecioTvResumenRow[]>(
+    "/api/v1/precios/tv/resumen"
+  );
+}
+
+export function getTvComparador(
+  categoria?: string
+) {
+  const query = categoria
+    ? `?categoria=${encodeURIComponent(categoria)}`
+    : "";
+
+  return getPrecios<PrecioTvPlanRow[]>(
+    `/api/v1/precios/tv/comparador${query}`
+  );
+}
+
+export function getTvCategorias() {
+  return getPrecios<string[]>(
+    "/api/v1/precios/tv/categorias"
   );
 }
