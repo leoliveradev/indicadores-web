@@ -1,13 +1,13 @@
 import type { KPIItem } from "@/components/home/kpi-section";
 
-import { dispCurrency, dispValue } from "@/lib/format";
+import { dispCurrency } from "@/lib/format";
 
 import type {
-  PrecioMovilResumenRow,
+  PrecioResumenRow,
 } from "./types";
 
-export function getMovilesOverviewItems(
-  rows: PrecioMovilResumenRow[]
+export function getPreciosOverviewItems(
+  rows: PrecioResumenRow[]
 ): KPIItem[] {
 
   if (!rows.length) return [];
@@ -23,11 +23,15 @@ export function getMovilesOverviewItems(
     );
 
   const precioPromedio =
-    rows.reduce(
-      (acc, row) =>
-        acc + row.precio_promedio,
-      0
-    ) / rows.length;
+    cantidadPlanes > 0
+      ? rows.reduce(
+          (acc, row) =>
+            acc +
+            row.precio_promedio *
+              row.cantidad_planes,
+          0
+        ) / cantidadPlanes
+      : 0;
 
   const precioMinimo =
     Math.min(
@@ -46,43 +50,32 @@ export function getMovilesOverviewItems(
   return [
     {
       label: "Prestadores",
-      icon: () => null,
       value: cantidadPrestadores,
-      format: (v: number) =>
-        dispValue(v, {
-          format: "number",
-          decimals: 0,
-        })
+      format: (v) =>
+        v.toLocaleString("es-AR"),
     },
     {
       label: "Planes relevados",
-      icon: () => null,
       value: cantidadPlanes,
-      format: (v: number) =>
-        dispValue(v, {
-          format: "number",
-          decimals: 0,
-        })
+      format: (v) =>
+        v.toLocaleString("es-AR"),
     },
     {
       label: "Precio promedio",
-      icon: () => null,
       value: precioPromedio,
-      format: (v: number) =>
+      format: (v) =>
         dispCurrency(v),
     },
     {
       label: "Precio mínimo",
-      icon: () => null,
       value: precioMinimo,
-      format: (v: number) =>
+      format: (v) =>
         dispCurrency(v),
     },
     {
       label: "Precio máximo",
-      icon: () => null,
       value: precioMaximo,
-      format: (v: number) =>
+      format: (v) =>
         dispCurrency(v),
     },
   ];

@@ -2,7 +2,6 @@ import type { Overview } from "@/lib/home/types";
 import type { KPIItem } from "@/components/home/kpi-section";
 
 import {
-  IInternet,
   IDinero,
   IMovil,
   IHabitantes,

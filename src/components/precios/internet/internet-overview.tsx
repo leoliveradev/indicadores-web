@@ -1,13 +1,11 @@
-import { KPISection }
-  from "@/components/home/kpi-section";
-
 import type {
   PrecioInternetResumenRow,
+  PrecioResumenRow,
 } from "@/lib/precios/types";
 
 import {
-  getMovilesOverviewItems,
-} from "@/lib/precios/overview";
+  PreciosOverview,
+} from "@/components/precios/precios-overview";
 
 type Props = {
   resumen: PrecioInternetResumenRow[];
@@ -17,15 +15,19 @@ export function InternetOverview({
   resumen,
 }: Props) {
 
-  const items =
-    getMovilesOverviewItems(
-      resumen
-    );
+  const normalized: PrecioResumenRow[] =
+    resumen.map((row) => ({
+      prestador: row.Prestador,
+      cantidad_planes: row.cantidad_planes,
+      precio_promedio: row.precio_promedio,
+      precio_minimo: row.precio_minimo,
+      precio_maximo: row.precio_maximo,
+    }));
 
   return (
-    <KPISection
-      title="Resumen del mercado"
-      items={items}
+    <PreciosOverview
+      resumen={normalized}
+      title="Resumen del mercado de Internet"
     />
   );
 }
