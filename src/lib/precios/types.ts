@@ -185,3 +185,77 @@ export type PrecioTvPlanRow = {
 
   beneficios_descripcion: string | null;
 };
+
+export type PrecioFijaRow = {
+  import_id: number;
+
+  Fecha: string;
+  Prestador: string;
+
+  "Nombre del Plan": string;
+
+  "Abono Nominal": number;
+  "Abono Promocional": number | null;
+
+  Descuento: number | null;
+  "Meses de Descuento": number | null;
+
+  "Minutos Incluidos a telefonos fijos": string;
+
+  "Red Propia Nacional": string;
+  "Red Fija Otras Empresas Nac": string;
+
+  "Minutos Incluidos a celulares": string;
+
+  "Red Propia Nacional1": string;
+  "Red Otras Empresas Nac": string;
+
+  "Precio Minuto a Celular Otras Empresas": number | null;
+
+  Internacionales: string;
+
+  "Precios del minuto adicional a fijos": string;
+  "Local - Urbano": string;
+  Nacional: string;
+
+  "Precio Instalación línea": string;
+
+  "Precio Minuto Celular Observación": string | null;
+
+  "Precio Instalación Importe": number | null;
+  "Precio Instalación Condición": string | null;
+
+  created_at: string;
+};
+
+export type PrecioFijaResumenRow = {
+  prestador: string;
+
+  cantidad_planes: number;
+
+  precio_promedio: number;
+  precio_minimo: number;
+  precio_maximo: number;
+};
+
+export type PrecioFijaPlanRow = {
+  fecha: string;
+
+  prestador: string;
+  plan: string;
+
+  precio_nominal: number;
+  precio_promocional: number | null;
+
+  descuento: number | null;
+  meses_promocion: number | null;
+
+  minutos_fijos: string;
+  minutos_celulares: string;
+
+  precio_minuto_celular: number | null;
+  observacion_minuto_celular: string | null;
+
+  precio_instalacion: number | null;
+  condicion_instalacion: string | null;
+};

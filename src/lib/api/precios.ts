@@ -18,6 +18,12 @@ import type {
   PrecioTvPlanRow,
 } from "@/lib/precios/types";
 
+import type {
+  PrecioFijaRow,
+  PrecioFijaResumenRow,
+  PrecioFijaPlanRow,
+} from "@/lib/precios/types";
+
 export function getMoviles() {
   return getPrecios<PrecioMovilResponse>(
     "/api/v1/precios/moviles"
@@ -95,5 +101,23 @@ export function getTvComparador(
 export function getTvCategorias() {
   return getPrecios<string[]>(
     "/api/v1/precios/tv/categorias"
+  );
+}
+
+export function getFija() {
+  return getPrecios<PrecioFijaRow[]>(
+    "/api/v1/precios/fija"
+  );
+}
+
+export function getFijaResumen() {
+  return getPrecios<PrecioFijaResumenRow[]>(
+    "/api/v1/precios/fija/resumen"
+  );
+}
+
+export function getFijaComparador() {
+  return getPrecios<PrecioFijaPlanRow[]>(
+    "/api/v1/precios/fija/comparador"
   );
 }

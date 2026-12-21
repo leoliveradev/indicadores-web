@@ -92,6 +92,10 @@ const PRECIOS_ITEMS = [
     label: "Televisión por suscripción",
     href: "/precios/tv",
   },
+  {
+    label: "Telefonía fija",
+    href: "/precios/fija",
+  }
 ];
 
 function ChevronDown() {
