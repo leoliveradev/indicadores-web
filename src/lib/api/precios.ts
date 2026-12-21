@@ -24,6 +24,12 @@ import type {
   PrecioFijaPlanRow,
 } from "@/lib/precios/types";
 
+import type {
+  PrecioTriplePlayRow,
+  PrecioTriplePlayResumenRow,
+  PrecioTriplePlayPlanRow,
+} from "@/lib/precios/types";
+
 export function getMoviles() {
   return getPrecios<PrecioMovilResponse>(
     "/api/v1/precios/moviles"
@@ -119,5 +125,35 @@ export function getFijaResumen() {
 export function getFijaComparador() {
   return getPrecios<PrecioFijaPlanRow[]>(
     "/api/v1/precios/fija/comparador"
+  );
+}
+
+export function getTriplePlay() {
+  return getPrecios<PrecioTriplePlayRow[]>(
+    "/api/v1/precios/triple-play"
+  );
+}
+
+export function getTriplePlayResumen() {
+  return getPrecios<PrecioTriplePlayResumenRow[]>(
+    "/api/v1/precios/triple-play/resumen"
+  );
+}
+
+export function getTriplePlayComparador(
+  categoria?: string
+) {
+  const query = categoria
+    ? `?categoria=${encodeURIComponent(categoria)}`
+    : "";
+
+  return getPrecios<PrecioTriplePlayPlanRow[]>(
+    `/api/v1/precios/triple-play/comparador${query}`
+  );
+}
+
+export function getTriplePlayCategorias() {
+  return getPrecios<string[]>(
+    "/api/v1/precios/triple-play/categorias"
   );
 }

@@ -95,6 +95,10 @@ const PRECIOS_ITEMS = [
   {
     label: "Telefonía fija",
     href: "/precios/fija",
+  },
+  {
+    label: "Triple Play",
+    href: "/precios/triple-play",
   }
 ];
 

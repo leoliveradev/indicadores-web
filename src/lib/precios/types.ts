@@ -259,3 +259,102 @@ export type PrecioFijaPlanRow = {
   precio_instalacion: number | null;
   condicion_instalacion: string | null;
 };
+
+export type PrecioTriplePlayRow = {
+  import_id: number;
+
+  Fecha: string;
+  Prestador: string;
+  Alcance: string;
+  Plan: string;
+
+  "Abono Nominal Conjunto": number;
+  "Abono Promocional Conjunto": number | null;
+
+  "Descuento Porcentaje": number | null;
+  "Meses de descuento": string | null;
+
+  "Tipo de Plan": string;
+
+  "Cantidad de Señales": string;
+  "Cantidad de Señales HD": string;
+
+  VelocidadId: number;
+
+  "Velocidad Bajada Mbps": number;
+  "Velocidad Subida Mbps": number;
+
+  "Cuota Transfer Datos Límite GB": string;
+
+  "Minutos Incluidos a teléfonos fijos": string;
+  "Red Propia Nacional": string;
+  "Red Fija Otras Empresas Nac": string;
+
+  "Minutos Incluidos a celulares": string;
+  "Red Propia Nacional1": string;
+  "Red Otras Empresas Nac": string;
+
+  "Precio Minuto a Celular Otras Empresas": string;
+
+  "Instalacion Bonificada": boolean;
+  "Precio de instalación": string;
+
+  "Precio Decodificador TV": string;
+  "Precio Modem Internet": string;
+
+  "Condiciones de acceso a la bonificación": string;
+
+  "Categoria Comparacion": string;
+
+  created_at: string;
+};
+
+export type PrecioTriplePlayResumenRow = {
+  prestador: string;
+
+  cantidad_planes: number;
+
+  precio_promedio: number;
+  precio_minimo: number;
+  precio_maximo: number;
+
+  precio_promocional_promedio: number | null;
+  planes_con_promocion: number;
+};
+
+export type PrecioTriplePlayPlanRow = {
+  fecha: string;
+
+  prestador: string;
+  alcance: string;
+  plan: string;
+  tipo_plan: string;
+
+  velocidad_id: number;
+  categoria_comparacion: string;
+
+  velocidad_bajada_mbps: number;
+  velocidad_subida_mbps: number;
+
+  cuota_transferencia: string;
+
+  cantidad_seniales: string;
+  cantidad_seniales_hd: string;
+
+  precio_nominal: number;
+  precio_promocional: number | null;
+
+  descuento_porcentaje: number | null;
+  meses_promocion: string | null;
+
+  minutos_fijos: string;
+  minutos_celulares: string;
+
+  instalacion_bonificada: boolean;
+  precio_instalacion: string;
+
+  precio_decodificador: string;
+  precio_modem: string;
+
+  condiciones_promocion: string | null;
+};
