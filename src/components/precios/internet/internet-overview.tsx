@@ -5,7 +5,7 @@ import type {
 
 import {
   PreciosOverview,
-} from "@/components/precios/precios-overview";
+} from "@/components/precios/shared/precios-overview";
 
 type Props = {
   resumen: PrecioInternetResumenRow[];
