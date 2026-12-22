@@ -14,6 +14,14 @@ type Props = {
   categorias: string[];
 };
 
+function getPrecioEfectivo(
+  plan: PrecioInternetPlanRow
+): number {
+  return plan.precio_promocional > 0
+    ? plan.precio_promocional
+    : plan.precio_nominal;
+}
+
 export function InternetComparador({
   planes,
   categorias,
@@ -26,28 +34,26 @@ export function InternetComparador({
 
   const filteredRows = useMemo(
     () =>
-      planes.filter(
-        (r) =>
-          r.categoria_comparacion ===
-          categoria
-      ),
+      planes
+        .filter(
+          (r) =>
+            r.categoria_comparacion === categoria
+        )
+        .sort(
+          (a, b) =>
+            getPrecioEfectivo(a) -
+            getPrecioEfectivo(b)
+        ),
     [planes, categoria]
   );
 
-  const menorPrecio =
-    filteredRows.length
-      ? Math.min(
-        ...filteredRows.map(
-          (r) =>
-            r.precio_promocional ||
-            r.precio_nominal
-        )
-      )
-      : 0;
+  const menorPrecio = filteredRows.length
+    ? getPrecioEfectivo(filteredRows[0])
+    : null;
 
   return (
     <section className="section-wrap">
-      <div className="section-inner">
+      <div className="section-inner section-inner-comparador">
 
         <h2 className="section-heading">
           Comparador de planes
@@ -80,13 +86,24 @@ export function InternetComparador({
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          className="
+            grid
+            grid-cols-1
+            md:grid-cols-2
+            xl:grid-cols-4
+            gap-5
+            items-start
+            [&>.comparison-card]:mb-0
+          "
+        >
 
           {filteredRows.map((plan) => {
 
-            const precioVisible =
-              plan.precio_promocional ||
-              plan.precio_nominal;
+            const precioVisible = getPrecioEfectivo(plan);
+
+            const tienePromocion =
+              plan.precio_promocional > 0;
 
             return (
               <div
@@ -100,13 +117,11 @@ export function InternetComparador({
                     {plan.prestador}
                   </h3>
 
-                  {precioVisible ===
-                    menorPrecio && (
-
+                  {menorPrecio !== null &&
+                    precioVisible === menorPrecio && (
                       <span className="badge-success">
-                        🏆 Mejor precio
+                        Mejor precio
                       </span>
-
                     )}
 
                 </div>
@@ -129,37 +144,41 @@ export function InternetComparador({
                     }
                   </div>
 
+                  {/* PRECIOS */}
+
                   <div>
-                    <strong>
+                    <p className="text-sm text-secondary">
                       Precio nominal
-                    </strong>
-                    <br />
-                    {
-                      dispCurrency(
-                        plan.precio_nominal
-                      )
-                    }
+                    </p>
+
+                    <p className="font-semibold">
+                      {dispCurrency(plan.precio_nominal)}
+                    </p>
                   </div>
 
-                  <div>
-                    <strong>
-                      Precio promocional
-                    </strong>
-                    <br />
-                    {
-                      dispCurrency(
-                        precioVisible
-                      )
-                    }
-                  </div>
+                  {tienePromocion && (
+                    <div>
+                      <p className="text-sm text-secondary">
+                        Precio promocional
+                      </p>
 
-                  <div>
-                    <strong>
-                      Descuento
-                    </strong>
-                    <br />
-                    {plan.descuento}
-                  </div>
+                      <p className="text-2xl font-bold text-green-700">
+                        {dispCurrency(plan.precio_promocional)}
+                      </p>
+                    </div>
+                  )}
+
+                  {tienePromocion &&
+                    plan.descuento &&
+                    !["null", "-", "no informado"].includes(
+                      plan.descuento.trim().toLowerCase()
+                    ) && (
+                      <div>
+                        <span className="badge-success">
+                          {plan.descuento}
+                        </span>
+                      </div>
+                    )}
 
                 </div>
 

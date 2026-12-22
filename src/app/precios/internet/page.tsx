@@ -8,6 +8,7 @@ import {
 import {
   InternetTabs,
 } from "@/components/precios/internet/internet-tabs";
+import { PageHero } from "@/components/layout/page-hero";
 
 export default async function
   PreciosInternetPage() {
@@ -25,11 +26,18 @@ export default async function
   ]);
 
   return (
-    <InternetTabs
-      planes={planes}
-      resumen={resumen}
-      comparador={comparador}
-      categorias={categorias}
-    />
+    <>
+      <PageHero
+        title="Precios Internet Fija"
+        subtitle="Comparación de paquetes de Internet · Datos relevados por ENACOM"
+      />
+
+      <InternetTabs
+        planes={planes}
+        resumen={resumen}
+        comparador={comparador}
+        categorias={categorias}
+      />
+    </>
   );
 }
