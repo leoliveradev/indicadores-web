@@ -66,7 +66,6 @@
 
 .ranking-list {
   overflow-y: auto;
-  
 }
 
 .ranking-item {
@@ -266,9 +265,7 @@
 
   border-color: var(--blue-200);
 
-  box-shadow:
-    0 0 0 3px
-    rgba(0, 82, 151, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 82, 151, 0.12);
 }
 
 /* ========================================================
@@ -310,6 +307,8 @@
 /* ------------------------------------ */
 
 .comparison-card {
+  min-width: 0;
+  
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -318,6 +317,5 @@
 .comparison-card:hover {
   transform: translateY(-4px);
 
-  box-shadow:
-    0 6px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
 }

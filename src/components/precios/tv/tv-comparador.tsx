@@ -8,6 +8,9 @@ import type {
 
 import { dispCurrency } from "@/lib/format";
 
+import { ComparadorDetalles } from
+  "@/components/precios/shared/comparador-detalles";
+
 type Props = {
   planes: PrecioTvPlanRow[];
   categorias: string[];
@@ -60,8 +63,8 @@ export function TvComparador({
 
   const menorPrecio = filteredRows.length
     ? Math.min(
-        ...filteredRows.map(getPrecioEfectivo)
-      )
+      ...filteredRows.map(getPrecioEfectivo)
+    )
     : null;
 
   return (
@@ -207,40 +210,39 @@ export function TvComparador({
 
                     )}
 
-                    {tienePromocion && (
-                      <div>
-                        <span className="badge-success">
-                          {formatOptionalValue(
-                            plan.descuento
-                          )} OFF
-                        </span>
-                      </div>
-                    )}
+                    {tienePromocion &&
+                      formatOptionalValue(plan.descuento) !==
+                      "No informado" && (
+                        <div>
+                          <span className="badge-success">
+                            {formatOptionalValue(plan.descuento)} OFF
+                          </span>
+                        </div>
+                      )}
 
                   </div>
 
-                  {/* CARACTERÍSTICAS */}
+                  {/* CARACTERÍSTICAS PRINCIPALES */}
 
                   <div className="space-y-3">
-
                     <div>
-                      <strong>
-                        Señales incluidas
-                      </strong>
+                      <strong>Señales incluidas</strong>
 
                       <p>
                         {plan.seniales_total != null
                           ? plan.seniales_total.toLocaleString("es-AR")
                           : formatOptionalValue(
-                              plan.cantidad_seniales
-                            )}
+                            plan.cantidad_seniales
+                          )}
                       </p>
                     </div>
+                  </div>
 
+                  {/* DETALLES COMERCIALES */}
+
+                  <ComparadorDetalles>
                     <div>
-                      <strong>
-                        Señales HD
-                      </strong>
+                      <strong>Señales HD</strong>
 
                       <p>
                         {formatOptionalValue(
@@ -249,22 +251,20 @@ export function TvComparador({
                       </p>
                     </div>
 
-                    <div>
-                      <strong>
-                        Duración de la promoción
-                      </strong>
+                    {tienePromocion && (
+                      <div>
+                        <strong>Duración de la promoción</strong>
 
-                      <p>
-                        {formatOptionalValue(
-                          plan.meses_promocion
-                        )}
-                      </p>
-                    </div>
+                        <p>
+                          {formatOptionalValue(
+                            plan.meses_promocion
+                          )}
+                        </p>
+                      </div>
+                    )}
 
                     <div>
-                      <strong>
-                        Instalación
-                      </strong>
+                      <strong>Instalación</strong>
 
                       <p>
                         {formatOptionalValue(
@@ -274,9 +274,7 @@ export function TvComparador({
                     </div>
 
                     <div>
-                      <strong>
-                        Suscripción
-                      </strong>
+                      <strong>Suscripción</strong>
 
                       <p>
                         {formatOptionalValue(
@@ -285,30 +283,22 @@ export function TvComparador({
                       </p>
                     </div>
 
-                  </div>
+                    {/* BENEFICIOS */}
+                    {plan.beneficios_descripcion &&
+                      !["null", "-"].includes(
+                        plan.beneficios_descripcion
+                          .trim()
+                          .toLowerCase()
+                      ) && (
+                        <div className="border-t pt-4">
+                          <strong>Beneficios incluidos</strong>
 
-                  {/* BENEFICIOS */}
-
-                  {plan.beneficios_descripcion &&
-                    !["null", "-"].includes(
-                      plan.beneficios_descripcion
-                        .trim()
-                        .toLowerCase()
-                    ) && (
-
-                    <div className="mt-5 pt-4 border-t">
-
-                      <strong>
-                        Beneficios incluidos
-                      </strong>
-
-                      <p className="text-sm mt-2">
-                        {plan.beneficios_descripcion}
-                      </p>
-
-                    </div>
-
-                  )}
+                          <p className="mt-2 text-sm">
+                            {plan.beneficios_descripcion}
+                          </p>
+                        </div>
+                      )}
+                  </ComparadorDetalles>
 
                 </article>
               );

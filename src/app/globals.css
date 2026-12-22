@@ -194,6 +194,10 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.section-inner-comparador {
+  max-width: var(--container-wide);
+}
+
 .section-heading {
   font-size: 13px;
   font-weight: 600;
